@@ -1,6 +1,8 @@
-strategy,top1,top3,mean_regret,mean_pr_auc,optimum_pr_auc
-meta_model,0.3444,0.6111,0.0321,0.5536,0.5858
-always_baseline,0.2333,0.5222,0.0326,0.5532,0.5858
-always_smote,0.1333,0.6111,0.0352,0.5506,0.5858
-ir_heuristic,0.2222,0.6222,0.0365,0.5493,0.5858
-random,0.0778,0.5,0.0501,0.5356,0.5858
+strategy,top1,top3,mean_regret,mean_pr_auc,optimum_pr_auc,share_of_optimum
+oracle,1.0,1.0,0.0,0.5858,0.5858,100.0
+always_class_weight,0.2444,0.5222,0.0291,0.5567,0.5858,95.0
+meta_model,0.3444,0.6111,0.0321,0.5536,0.5858,94.5
+always_baseline,0.2333,0.5222,0.0326,0.5532,0.5858,94.4
+always_smote,0.1333,0.6111,0.0352,0.5506,0.5858,94.0
+ir_heuristic,0.1556,0.6333,0.0392,0.5466,0.5858,93.3
+random,0.1667,0.5,0.0506,0.5351,0.5858,91.4

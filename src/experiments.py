@@ -62,11 +62,8 @@ def ir_heuristic_choice(ir: float) -> str:
     """
     Эвристика выбора метода по Imbalance Ratio.
 
-    Правило: лёгкий дисбаланс — ничего не менять (baseline); умеренный — SMOTE;
-    сильный — гибрид SMOTE+ENN.
+    Правило (как в статье): IR < 9 — SMOTE; IR >= 9 — гибрид SMOTE+ENN.
     """
-    if ir < 3.0:
-        return "baseline"
     if ir < 9.0:
         return "smote"
     return "smote_enn"
@@ -92,15 +89,14 @@ def strategy_rankings(oof: pd.DataFrame, manifest: pd.DataFrame) -> dict[str, pd
 
     rankings: dict[str, dict[int, list[str]]] = {
         "meta_model": meta_rank,
-        "random": {},
+        "always_class_weight": {},
         "always_smote": {},
         "always_baseline": {},
         "ir_heuristic": {},
     }
     for did in dids:
         did = int(did)
-        rng = np.random.default_rng(config.RANDOM_SEED + did)  # детерминированно
-        rankings["random"][did] = list(rng.permutation(METHODS))
+        rankings["always_class_weight"][did] = _rank_with_tail(["class_weight"])
         rankings["always_smote"][did] = _rank_with_tail(["smote"])
         rankings["always_baseline"][did] = _rank_with_tail(["baseline"])
         ir = float(manifest.loc[did, "imbalance_ratio"])
@@ -128,10 +124,13 @@ def evaluate_strategies(
     """
     Посчитать top-1, top-3 и средний regret для каждой стратегии.
 
+    Случайный выбор считается как математическое ожидание по равновероятному
+    выбору одного из методов; оракул всегда выбирает оптимальный метод.
+
     Returns
     -------
     DataFrame: строка на стратегию, колонки top1, top3, mean_regret,
-    mean_pr_auc (достигнутое), optimum_pr_auc.
+    mean_pr_auc (достигнутое), optimum_pr_auc, share_of_optimum (%).
     """
     true_best = dict(zip(oof["did"].astype(int), oof["true_method"], strict=False))
     rankings = strategy_rankings(oof, manifest)
@@ -158,9 +157,33 @@ def evaluate_strategies(
             "mean_regret": round(float(np.mean(regrets)), 4),
             "mean_pr_auc": round(float(np.mean(achieved)), 4),
             "optimum_pr_auc": round(optimum_mean, 4),
+            "_achieved": float(np.mean(achieved)),
         })
 
-    df = pd.DataFrame(rows).sort_values("mean_regret").reset_index(drop=True)
+    # случайный выбор: ожидание по методам (без зависимости от зерна)
+    dids = list(rankings["meta_model"].index)
+    k = config.METRIC_TOP_K
+    exp_regret = [np.mean([_regret_for_method(d, m, pr_auc) for m in METHODS]) for d in dids]
+    exp_achieved = [float(pr_auc.loc[d].max()) - r for d, r in zip(dids, exp_regret, strict=True)]
+    rows.append({
+        "strategy": "random",
+        "top1": round(1 / len(METHODS), 4),
+        f"top{k}": round(min(k, len(METHODS)) / len(METHODS), 4),
+        "mean_regret": round(float(np.mean(exp_regret)), 4),
+        "mean_pr_auc": round(float(np.mean(exp_achieved)), 4),
+        "optimum_pr_auc": round(optimum_mean, 4),
+        "_achieved": float(np.mean(exp_achieved)),
+    })
+    rows.append({
+        "strategy": "oracle", "top1": 1.0, f"top{k}": 1.0, "mean_regret": 0.0,
+        "mean_pr_auc": round(optimum_mean, 4), "optimum_pr_auc": round(optimum_mean, 4),
+        "_achieved": optimum_mean,
+    })
+
+    df = pd.DataFrame(rows)
+    # доля оптимума — по неокруглённым средним
+    df["share_of_optimum"] = (100 * df.pop("_achieved") / optimum_mean).round(1)
+    df = df.sort_values("mean_regret").reset_index(drop=True)
     return df
 
 
@@ -169,10 +192,12 @@ def evaluate_strategies(
 # --------------------------------------------------------------------------- #
 _STRATEGY_LABELS = {
     "meta_model": "Мета-модель",
-    "ir_heuristic": "Эвристика по IR",
+    "always_class_weight": "Всегда class_weight",
+    "ir_heuristic": "Правило по IR",
     "always_smote": "Всегда SMOTE",
     "always_baseline": "Всегда baseline",
     "random": "Случайный выбор",
+    "oracle": "Оракул",
 }
 
 

@@ -13,8 +13,9 @@ from src import experiments as ex
 # Эвристика по IR                                                             #
 # --------------------------------------------------------------------------- #
 def test_ir_heuristic_choice_bands():
-    assert ex.ir_heuristic_choice(2.0) == "baseline"
-    assert ex.ir_heuristic_choice(5.0) == "smote"
+    assert ex.ir_heuristic_choice(2.0) == "smote"
+    assert ex.ir_heuristic_choice(8.99) == "smote"
+    assert ex.ir_heuristic_choice(9.0) == "smote_enn"
     assert ex.ir_heuristic_choice(20.0) == "smote_enn"
 
 
@@ -68,7 +69,7 @@ def toy_artifacts():
 def test_strategy_rankings_have_all_strategies(toy_artifacts):
     oof, _, manifest = toy_artifacts
     ranks = ex.strategy_rankings(oof, manifest)
-    assert set(ranks) == {"meta_model", "random", "always_smote",
+    assert set(ranks) == {"meta_model", "always_class_weight", "always_smote",
                           "always_baseline", "ir_heuristic"}
     # always_smote всегда ставит smote первым
     assert all(r[0] == "smote" for r in ranks["always_smote"])
@@ -85,14 +86,18 @@ def test_regret_zero_when_optimal_chosen(toy_artifacts):
 def test_evaluate_strategies_meta_beats_random(toy_artifacts):
     oof, pr_auc, manifest = toy_artifacts
     summary = ex.evaluate_strategies(oof, pr_auc, manifest)
-    assert set(summary["strategy"]) == {"meta_model", "random", "always_smote",
-                                        "always_baseline", "ir_heuristic"}
+    assert set(summary["strategy"]) == {"meta_model", "always_class_weight", "always_smote",
+                                        "always_baseline", "ir_heuristic", "random", "oracle"}
     meta = summary.set_index("strategy").loc["meta_model"]
     rnd = summary.set_index("strategy").loc["random"]
     # мета-модель угадала 2/4 → top1=0.5
     assert meta["top1"] == pytest.approx(0.5)
     # у мета-модели regret не больше, чем у случайного выбора
     assert meta["mean_regret"] <= rnd["mean_regret"]
+    # случайный выбор — ожидание: top-1 = 1/|A|; оракул — нулевой regret и 100 % оптимума
+    assert rnd["top1"] == pytest.approx(1 / len(config.BALANCING_METHODS), abs=1e-4)
+    orc = summary.set_index("strategy").loc["oracle"]
+    assert orc["mean_regret"] == 0.0 and orc["share_of_optimum"] == pytest.approx(100.0)
 
 
 # --------------------------------------------------------------------------- #
