@@ -1,0 +1,16 @@
+{
+ "mfeat: одни и те же рукописные цифры": "^mfeat-",
+ "house: одна перепись": "^house_",
+ "adult: UCI Adult и производные (ada, webdata_wXa = a9a)": "^ada($|_)|^adult|^webdata_wXa$",
+ "pima": "^diabetes$|pima",
+ "vote": "^vote$|uci-vote",
+ "breast-cancer": "^breast-cancer|uci-breast",
+ "biodeg": "biodeg",
+ "german credit": "^credit-g|german-credit|creditability",
+ "musk": "^musk$|^clean2$",
+ "telecom churn": "^churn($|_seed)|^UCI_churn$",
+ "coil2000": "^insurance_company$|coil2000",
+ "credit card fraud": "^CreditCardSubset$|^Credit_Card_Fraud",
+ "loan": "^Loan[-_](Pred|Approval|Status)",
+ "SPECT: одни пациенты": "^SPECTF?$"
+}

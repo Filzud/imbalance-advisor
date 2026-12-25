@@ -20,3 +20,12 @@ logs/*.log
 logs/*.out
 
 # ВНИМАНИЕ: data/*.csv В РЕПОЗИТОРИИ ОСТАЮТСЯ (результаты экспериментов).
+
+# эксперимент v2: скачанные и обработанные наборы не публикуются
+experiment_v2/data/raw/
+experiment_v2/data/processed/
+experiment_v2/data/cache/
+experiment_v2/data/*.out
+experiment_v2/logs/
+experiment_v2/models/
+experiment_v2/docs/

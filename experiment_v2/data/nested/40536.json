@@ -1,0 +1,1 @@
+{"did": 40536, "config": 23, "kind": "rf", "inner": 0.014027536103263022, "baseline": 0.22649999999999998, "class_weight": 0.15600000000000003, "random_undersample": 0.05, "smote": 0.16, "adasyn": 0.18883333333333335, "smote_enn": 0.21866666666666668}

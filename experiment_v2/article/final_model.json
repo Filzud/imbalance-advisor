@@ -1,0 +1,282 @@
+{
+ "конфигурация": {
+  "номер": 15,
+  "вид": "rf",
+  "n_estimators": 500,
+  "max_depth": 14,
+  "min_samples_leaf": 4,
+  "max_features": "log2",
+  "class_weight": null
+ },
+ "внутренний_разрыв": 0.012207964922462702,
+ "признаков": 132,
+ "группы": {
+  "statistical": 40,
+  "complexity": 27,
+  "model-based": 24,
+  "landmarking": 14,
+  "info-theory": 13,
+  "general": 11,
+  "дисбаланс": 3
+ },
+ "группы_до_отсева": {
+  "statistical": 48,
+  "complexity": 34,
+  "model-based": 24,
+  "landmarking": 14,
+  "info-theory": 13,
+  "general": 12,
+  "дисбаланс": 3
+ },
+ "сетка": [
+  {
+   "номер": 0,
+   "вид": "gb",
+   "n_estimators": 100,
+   "learning_rate": 0.0444914614461489,
+   "max_depth": 4,
+   "min_samples_leaf": 4,
+   "subsample": 0.8789472116237456
+  },
+  {
+   "номер": 1,
+   "вид": "rf",
+   "n_estimators": 600,
+   "max_depth": 5,
+   "min_samples_leaf": 1,
+   "max_features": "sqrt",
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 2,
+   "вид": "gb",
+   "n_estimators": 250,
+   "learning_rate": 0.1449146502165535,
+   "max_depth": 4,
+   "min_samples_leaf": 5,
+   "subsample": 0.7801543751582268
+  },
+  {
+   "номер": 3,
+   "вид": "rf",
+   "n_estimators": 100,
+   "max_depth": 9,
+   "min_samples_leaf": 3,
+   "max_features": 0.5,
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 4,
+   "вид": "gb",
+   "n_estimators": 250,
+   "learning_rate": 0.16417940088574817,
+   "max_depth": 3,
+   "min_samples_leaf": 5,
+   "subsample": 0.6908954887139107
+  },
+  {
+   "номер": 5,
+   "вид": "rf",
+   "n_estimators": 300,
+   "max_depth": 3,
+   "min_samples_leaf": 5,
+   "max_features": "log2",
+   "class_weight": null
+  },
+  {
+   "номер": 6,
+   "вид": "gb",
+   "n_estimators": 300,
+   "learning_rate": 0.08571264749134513,
+   "max_depth": 4,
+   "min_samples_leaf": 2,
+   "subsample": 0.7418103872519474
+  },
+  {
+   "номер": 7,
+   "вид": "rf",
+   "n_estimators": 500,
+   "max_depth": 3,
+   "min_samples_leaf": 8,
+   "max_features": "sqrt",
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 8,
+   "вид": "gb",
+   "n_estimators": 250,
+   "learning_rate": 0.01938674832256957,
+   "max_depth": 4,
+   "min_samples_leaf": 3,
+   "subsample": 0.6175215063148914
+  },
+  {
+   "номер": 9,
+   "вид": "rf",
+   "n_estimators": 300,
+   "max_depth": 10,
+   "min_samples_leaf": 2,
+   "max_features": "log2",
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 10,
+   "вид": "gb",
+   "n_estimators": 300,
+   "learning_rate": 0.26861433760407505,
+   "max_depth": 3,
+   "min_samples_leaf": 4,
+   "subsample": 0.7481838824139475
+  },
+  {
+   "номер": 11,
+   "вид": "rf",
+   "n_estimators": 200,
+   "max_depth": 3,
+   "min_samples_leaf": 4,
+   "max_features": "log2",
+   "class_weight": null
+  },
+  {
+   "номер": 12,
+   "вид": "gb",
+   "n_estimators": 200,
+   "learning_rate": 0.050428245390731465,
+   "max_depth": 1,
+   "min_samples_leaf": 3,
+   "subsample": 0.867925597873004
+  },
+  {
+   "номер": 13,
+   "вид": "rf",
+   "n_estimators": 200,
+   "max_depth": 16,
+   "min_samples_leaf": 4,
+   "max_features": 0.5,
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 14,
+   "вид": "gb",
+   "n_estimators": 250,
+   "learning_rate": 0.028933662098390767,
+   "max_depth": 3,
+   "min_samples_leaf": 7,
+   "subsample": 0.9219057429987207
+  },
+  {
+   "номер": 15,
+   "вид": "rf",
+   "n_estimators": 500,
+   "max_depth": 14,
+   "min_samples_leaf": 4,
+   "max_features": "log2",
+   "class_weight": null
+  },
+  {
+   "номер": 16,
+   "вид": "gb",
+   "n_estimators": 150,
+   "learning_rate": 0.016085381438354866,
+   "max_depth": 3,
+   "min_samples_leaf": 7,
+   "subsample": 0.6029449079004022
+  },
+  {
+   "номер": 17,
+   "вид": "rf",
+   "n_estimators": 200,
+   "max_depth": 13,
+   "min_samples_leaf": 7,
+   "max_features": "log2",
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 18,
+   "вид": "gb",
+   "n_estimators": 200,
+   "learning_rate": 0.14230869821071723,
+   "max_depth": 3,
+   "min_samples_leaf": 5,
+   "subsample": 0.8274964783811575
+  },
+  {
+   "номер": 19,
+   "вид": "rf",
+   "n_estimators": 300,
+   "max_depth": 2,
+   "min_samples_leaf": 2,
+   "max_features": 0.5,
+   "class_weight": null
+  },
+  {
+   "номер": 20,
+   "вид": "gb",
+   "n_estimators": 200,
+   "learning_rate": 0.049643937377696366,
+   "max_depth": 3,
+   "min_samples_leaf": 7,
+   "subsample": 0.9059995429664103
+  },
+  {
+   "номер": 21,
+   "вид": "rf",
+   "n_estimators": 400,
+   "max_depth": 10,
+   "min_samples_leaf": 6,
+   "max_features": "sqrt",
+   "class_weight": "balanced"
+  },
+  {
+   "номер": 22,
+   "вид": "gb",
+   "n_estimators": 100,
+   "learning_rate": 0.028117140446520614,
+   "max_depth": 3,
+   "min_samples_leaf": 5,
+   "subsample": 0.774686955692945
+  },
+  {
+   "номер": 23,
+   "вид": "rf",
+   "n_estimators": 100,
+   "max_depth": 16,
+   "min_samples_leaf": 2,
+   "max_features": 0.5,
+   "class_weight": null
+  }
+ ],
+ "частота_конфигураций": {
+  "23": 44,
+  "9": 25,
+  "13": 21,
+  "1": 20,
+  "16": 14,
+  "8": 13,
+  "22": 7,
+  "0": 7,
+  "15": 4,
+  "10": 2,
+  "21": 2,
+  "17": 1,
+  "3": 1
+ },
+ "отсеяны": [
+  "can_cor.mean",
+  "can_cor.sd",
+  "f1v.sd",
+  "f2.sd",
+  "f3.sd",
+  "f4.sd",
+  "l1.sd",
+  "l2.sd",
+  "l3.sd",
+  "lh_trace",
+  "nr_disc",
+  "num_to_cat",
+  "p_trace",
+  "roy_root",
+  "sd_ratio",
+  "w_lambda"
+ ]
+}
